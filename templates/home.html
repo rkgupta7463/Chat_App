@@ -1,76 +1,59 @@
-{% extends "base.html" %}
-{% block content %}
+{% extends "base.html" %} {% block content %}
+
 <body class="bg-light vh-100 d-flex flex-column">
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">Chat App</a>
+            <!-- Search box -->
+            <div class="d-flex">
+                <span class="input-group-text bg-white mx-2" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+                    <i class="bi bi-search"></i>
+                </span>
+                <a class="btn btn-outline-light btn-sm" href="{% url 'logout_view' %}">Logout</a>
+            </div>
+        </div>
+    </nav>
+    <!-- Modal -->
+    <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">Search Friends/Bestie🤗</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="#" method="post">
+                        {% csrf_token %}
+                        <div class="input-group input-group-sm">
+                            <input class="form-control" type="search" name="search" placeholder="Search..." hx-post="{% url 'search_frds' %}" hx-trigger="input changed delay:300ms" hx-target="#search_result" hx-indicator="#search-indicator">
+                            <span class="input-group-text bg-white">
+                                <i class="bi bi-search"></i>
+                            </span>
+                        </div>
+                    </form>
+                    <div class="align-items-center border p-2 rounded my-2" id="search_result">
 
-  <!-- Navbar -->
-  <nav class="navbar navbar-dark bg-primary">
-    <div class="container-fluid">
-      <a class="navbar-brand" href="/">Chat App</a>
-          <!-- Search box -->
-           <div class="d-flex">
-        <span class="input-group-text bg-white mx-2"  data-bs-toggle="modal" data-bs-target="#staticBackdrop"><i class="bi bi-search"></i></span>
-
-      <a class="btn btn-outline-light btn-sm" href="{% url 'logout_view' %}">Logout</a>
+                    </div>
+                </div>
+                {% comment %}
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Understood</button>
+                </div>
+                {% endcomment %}
+            </div>
+        </div>
     </div>
-  </div>
-  </nav>
-
-<!-- Modal -->
-<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h1 class="modal-title fs-5" id="staticBackdropLabel">Search Friends/Bestie🤗</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-<div class="modal-body">
-  <form action="#" method="post">
-    {% csrf_token %}
-    <div class="input-group input-group-sm">
-      <input
-        type="text"
-        class="form-control"
-        name="q"
-        id="q"
-        placeholder="Search..."
-        aria-label="Search"
-      >
-      <span class="input-group-text bg-white">
-        <i class="bi bi-search"></i>
-      </span>
+    <!-- Chat Section -->
+    <div class="container-fluid flex-grow-1 d-flex p-0">
+        <!-- Sidebar -->
+        <div class="bg-white border-end" style="width: 250px;">
+            <h6 class="p-3 border-bottom">Chats</h6>
+            <input type="text" class="form-control m-2" name="q" id="q" placeholder="Search..." aria-label="Search" style="width:95%">
+            <ul class="list-group list-group-flush" hx-trigger="load,change" hx-get="{% url 'chat_list_home' %}"></ul>
+        </div>
+        <!-- Chat Area -->
+        <div class="flex-grow-1 d-flex flex-column" hx-trigger="load,change" hx-get="{% url 'chat_room' %}"></div>
     </div>
-  </form>
-</div>
-  <div class="d-flex justify-content-between align-items-center border p-2 rounded mb-2 bg-light m-3">
-    <div class="fw-semibold">Rishu Gupta</div>
-    <a href="#" class="btn btn-sm btn-outline-primary d-flex align-items-center">
-      <i class="bi bi-chat-dots-fill me-1"></i> Chat
-    </a>
-  </div>
-      {% comment %} <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary">Understood</button>
-      </div> {% endcomment %}
-    </div>
-  </div>
-</div>
-  <!-- Chat Section -->
-  <div class="container-fluid flex-grow-1 d-flex p-0">
-    
-    <!-- Sidebar -->
-    <div class="bg-white border-end" style="width: 250px;">
-      <h6 class="p-3 border-bottom">Chats</h6>
-      <input type="text" class="form-control m-2" name="q" id="q" placeholder="Search..." aria-label="Search" style="width:95%">
-
-      <ul class="list-group list-group-flush" hx-trigger="load,change" hx-get="{% url 'chat_list_home' %}">
-
-      </ul>
-    </div>
-
-    <!-- Chat Area -->
-    <div class="flex-grow-1 d-flex flex-column" hx-trigger="load,change" hx-get="{% url 'chat_room' %}">
-
-    </div>
-
-  </div>
-{% endblock %}
+    {% endblock %}

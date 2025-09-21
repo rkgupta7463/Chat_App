@@ -1,11 +1,20 @@
-      <div class="flex-grow-1 p-3 overflow-auto">
-        <!-- Example messages -->
-        <div class="mb-2"><strong>John:</strong> Hi there!</div>
-        <div class="mb-2 text-end"><span class="bg-primary text-white px-2 py-1 rounded">Hello John!</span></div>
-      </div>
+<div id="chat-log"></div>
+<input id="chat-message-input" type="text" placeholder="Type a message">
+<button id="chat-message-submit">Send</button>
 
-      <!-- Message Input -->
-      <div class="border-top p-3 d-flex">
-        <input type="text" class="form-control me-2" placeholder="Type a message...">
-        <button class="btn btn-primary">Send</button>
-      </div>
+<script>
+const chatId = "{{ chat.id }}"; // pass from Django view
+const ws = new WebSocket(`ws://${window.location.host}/ws/chat/${chatId}/`);
+
+ws.onmessage = function(e) {
+    const data = JSON.parse(e.data);
+    const log = document.getElementById('chat-log');
+    log.innerHTML += `<p><strong>${data.username}:</strong> ${data.message}</p>`;
+};
+
+document.getElementById('chat-message-submit').onclick = function() {
+    const input = document.getElementById('chat-message-input');
+    ws.send(JSON.stringify({'message': input.value}));
+    input.value = '';
+};
+</script>

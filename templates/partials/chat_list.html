@@ -1,6 +1,6 @@
 
 {% for uc in chat_list %}
-<a class="m-2 text-decoration-none">
+<a class="m-2 text-decoration-none" hx-get="{% url 'chat_get_create' uc.user2.id %}" hx-target="#chat_list" hx-trigger="click">
 <li class="list-group-item"><i class="bi bi-person-circle m-2"></i>{{uc.user2.full_name}}</li>
 </a>
 {% endfor %}    
